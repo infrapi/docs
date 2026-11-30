@@ -3,7 +3,7 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="{{ "" | relURL }}">{{ partial "logo.html" . }}<span>InfraPI</span></a>
-      <p class="muted">Internal developer platform, as APIs. Open source under the MIT license.</p>
+      <p class="muted">Internal developer platform, as APIs. Open source under the Apache 2.0 license.</p>
     </div>
     <div>
       <h2>Products</h2>
@@ -20,5 +20,5 @@
       {{ range $products.order }}<a href="https://github.com/{{ (index $products.items .).repo }}/issues">{{ (index $products.items .).name }} issues</a>{{ end }}
     </div>
   </div>
-  <div class="wrap footer-base muted">© {{ now.Year }} InfraPI · MIT License</div>
+  <div class="wrap footer-base muted">© {{ now.Year }} InfraPI · Apache License 2.0</div>
 </footer>
