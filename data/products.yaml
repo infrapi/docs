@@ -1,8 +1,8 @@
 # One entry per product. Drives the landing page, the navigation, the hub
 # pages and the docs pages' "edit on GitHub" links.
-order: [kayra, tofu-api, ulgen, kut]
+order: [kayra, mergen, ulgen, kut]
 # the Docs menus: the products', then docs that are not a product's
-docs: [kayra, cli, terraform-provider-kayra, tofu-api, ulgen, kut]
+docs: [kayra, cli, terraform-provider-kayra, mergen, ulgen, kut]
 
 items:
   kayra:
@@ -15,11 +15,11 @@ items:
     tagline: Identity, namespaces and RBAC for your platform.
     summary: Who callers are, which namespace they act in, what they may do there, and which APIs each namespace is subscribed to.
 
-  tofu-api:
-    name: tofu-api
-    repo: infrapi/tofu-api
+  mergen:
+    name: Mergen
+    repo: infrapi/mergen
     branch: main
-    version: v0.6   # fallback only: the portal shows the latest GitHub release
+    version: v0.1   # fallback only: the portal shows the latest GitHub release
     status: early
     icon: api
     tagline: Any OpenTofu provider as a REST API, and as MCP tools for AI agents.

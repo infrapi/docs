@@ -19,7 +19,7 @@ features:
   - title: As the caller
     text: Every call goes to its API with the caller's token. The API checks it as any of its routes, against Kayra's RBAC in the namespace. Ülgen grants nothing and refuses nothing.
   - title: Any MCP server, bridged
-    text: "An MCP server that is not an infrapi API, mcp-grafana for one, is bridged into one by [tofu-api](../tofu-api/docs/mcp/) or [Kut](../kut/docs/packages/mcp/): its tools become resources Kayra's roles grant per namespace."
+    text: "An MCP server that is not an infrapi API, mcp-grafana for one, is bridged into one by [Mergen](../mergen/docs/mcp/) or [Kut](../kut/docs/packages/mcp/): its tools become resources Kayra's roles grant per namespace."
   - title: Traceable
     text: One audit line per call — who, which tool of which API, which namespace, the outcome — with the request id passed on to the API, and Prometheus metrics.
 

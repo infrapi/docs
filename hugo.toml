@@ -56,12 +56,12 @@ disableKinds = ["taxonomy", "term", "rss"]
     target = "content/products/kayra/docs/_index.md"
 
   [[module.mounts]]
-    source = "_repos/tofu-api/docs"
-    target = "content/products/tofu-api/docs"
+    source = "_repos/mergen/docs"
+    target = "content/products/mergen/docs"
     files = ["! index.md", "! assets/**"]
   [[module.mounts]]
-    source = "_repos/tofu-api/docs/index.md"
-    target = "content/products/tofu-api/docs/_index.md"
+    source = "_repos/mergen/docs/index.md"
+    target = "content/products/mergen/docs/_index.md"
 
   [[module.mounts]]
     source = "_repos/kut/docs"

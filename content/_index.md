@@ -33,7 +33,7 @@ steps:
     text: One binary for every provider. The OpenAPI contract is generated from the provider's schemas at start.
     lang: bash
     code: |
-      systemctl enable --now tofu-api@aws
+      systemctl enable --now mergen@aws
       # contract at /aws/v1/-/openapi/aws/v1.json
       # Swagger UI at /aws/v1/-/docs
   - title: Call
@@ -49,13 +49,13 @@ steps:
 why:
   - icon: puzzle
     title: Composable
-    text: Adopt one piece at a time — tofu-api alone in front of one product, Kayra for tenancy and RBAC, Ülgen for AI agents, Kut for your own services.
+    text: Adopt one piece at a time — Mergen alone in front of one product, Kayra for tenancy and RBAC, Ülgen for AI agents, Kut for your own services.
   - icon: contract
     title: Contract-first
     text: Every API serves its OpenAPI contract and rejects any request that does not match it, before a handler runs.
   - icon: tenants
     title: Multi-tenant by design
-    text: Each tenant, a team or a customer, owns its namespaces. With tofu-api each namespace runs with its own credentials from Vault, so isolation comes from the credentials.
+    text: Each tenant, a team or a customer, owns its namespaces. With Mergen each namespace runs with its own credentials from Vault, so isolation comes from the credentials.
   - icon: server
     title: Plain to operate
     text: Single Go binaries, systemd units, RPM and DEB packages, Prometheus metrics and OpenTelemetry traces. No cluster required.

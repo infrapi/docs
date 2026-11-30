@@ -7,7 +7,7 @@ duration: 45 min
 weight: 20
 ---
 
-[tofu-api](generate-an-api-contract.md) gets you an API from a Terraform
+[Mergen](generate-an-api-contract.md) gets you an API from a Terraform
 provider without code. When you need your own logic, write the service
 yourself: `infrapi-cli app` gives it a contract, its Go code and its CI,
 [infrapi/kut](../products/kut/docs/_index.md) the same URL layout, errors,

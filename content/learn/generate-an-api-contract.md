@@ -1,32 +1,32 @@
 ---
 title: Turn the AWS provider into an EC2 instance API
-description: Generate an OpenAPI contract for EC2 instances from the AWS provider's schemas with tofu-api gen, then restrict instance types with a rule. No AWS account needed.
-products: [tofu-api]
+description: Generate an OpenAPI contract for EC2 instances from the AWS provider's schemas with mergen gen, then restrict instance types with a rule. No AWS account needed.
+products: [mergen]
 level: Beginner
 duration: 15 min
 weight: 10
 ---
 
-tofu-api builds its whole API from a provider's schemas. In this tutorial
+Mergen builds its whole API from a provider's schemas. In this tutorial
 you write the file that exposes EC2 instances from the `hashicorp/aws`
 provider, generate the API's contract, and shape it with a rule — without an
-AWS account: `tofu-api gen` only needs the provider binary, no credentials.
+AWS account: `mergen gen` only needs the provider binary, no credentials.
 
 **You will need:** Go 1.27.4 or later, `git`, `jq`, network access, and
 [OpenTofu](https://opentofu.org) or Terraform in your `PATH` (the
 repository's script uses it to download and verify the provider).
 
 > [!NOTE]
-> tofu-api is early stage, and the AWS provider is not yet among the
+> Mergen is early stage, and the AWS provider is not yet among the
 > providers it has been tested live with. Generating the contract, as here,
-> calls nothing in AWS; see [Testing](../products/tofu-api/docs/testing.md) for what
+> calls nothing in AWS; see [Testing](../products/mergen/docs/testing.md) for what
 > has been tested.
 
-## Get tofu-api
+## Get Mergen
 
 ```bash
-git clone https://github.com/infrapi/tofu-api.git
-cd tofu-api
+git clone https://github.com/infrapi/mergen.git
+cd mergen
 go run . -h
 ```
 
@@ -34,7 +34,7 @@ go run . -h
 
 ## Download the provider
 
-tofu-api runs the same provider binary Terraform does. The repository's
+Mergen runs the same provider binary Terraform does. The repository's
 script fetches it into `./providers` and prints where it put it:
 
 ```bash
@@ -86,7 +86,7 @@ request schema is built from the provider's schema:
   the request: sending one is a 400, and they come back in the response;
 - sensitive ones are `format: password`.
 
-The full mapping is in [Mapping](../products/tofu-api/docs/mapping.md).
+The full mapping is in [Mapping](../products/mergen/docs/mapping.md).
 
 ## Shape it with rules
 
@@ -117,7 +117,7 @@ called. A misspelt key, such as `Enum`, stops `gen` with an error.
 
 ## Next steps
 
-- Serve it for real — it creates real, billed instances: [Getting started](../products/tofu-api/docs/getting-started.md) and [Configuration](../products/tofu-api/docs/configuration.md).
-- Give each namespace its own AWS credentials from Vault: [Namespaces](../products/tofu-api/docs/namespaces.md).
-- Require a token and RBAC through Kayra: [Authentication](../products/tofu-api/docs/authentication.md).
-- Defaults, values set by the service, error mapping and CEL expressions: [Rules](../products/tofu-api/docs/rules.md).
+- Serve it for real — it creates real, billed instances: [Getting started](../products/mergen/docs/getting-started.md) and [Configuration](../products/mergen/docs/configuration.md).
+- Give each namespace its own AWS credentials from Vault: [Namespaces](../products/mergen/docs/namespaces.md).
+- Require a token and RBAC through Kayra: [Authentication](../products/mergen/docs/authentication.md).
+- Defaults, values set by the service, error mapping and CEL expressions: [Rules](../products/mergen/docs/rules.md).

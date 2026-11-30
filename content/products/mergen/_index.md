@@ -1,15 +1,15 @@
 ---
-title: tofu-api
+title: Mergen
 layout: product
-product: tofu-api
-description: tofu-api runs an OpenTofu or Terraform provider over the plugin protocol — without HCL or state file — and generates the OpenAPI contract from its schemas, and MCP tools for AI agents from the contract. What is left to write is what is specific to your platform, in one YAML file per provider.
+product: mergen
+description: Mergen runs an OpenTofu or Terraform provider over the plugin protocol — without HCL or state file — and generates the OpenAPI contract from its schemas, and MCP tools for AI agents from the contract. What is left to write is what is specific to your platform, in one YAML file per provider.
 headline: Any OpenTofu or Terraform provider, as a REST API — and as MCP tools for AI agents.
 start: getting-started
 
 problems:
   - An internal API in front of a product is mostly a client of that product's API — and writing, then maintaining, that client is most of the work.
   - "A Terraform provider *is* that client, already written: **maintained** by the vendor or its community, **tested** daily by everyone who manages that product with Terraform."
-  - tofu-api gives callers that are not Terraform — a portal, a script, another service — a plain REST API on top of it.
+  - Mergen gives callers that are not Terraform — a portal, a script, another service — a plain REST API on top of it.
   - "And AI agents get the same API over MCP, natively: they read and plan with their user's token and rights, and change nothing unless you allow it."
 
 features:
@@ -40,14 +40,14 @@ facts:
 
 cascade:
   - target:
-      path: "{/products/tofu-api/docs,/products/tofu-api/docs/**}"
+      path: "{/products/mergen/docs,/products/mergen/docs/**}"
     layout: docs
-    product: tofu-api
+    product: Mergen
 ---
 
 ## For AI agents
 
-An AI agent connects to a tofu-api as to any MCP server, with its user's
+An AI agent connects to a Mergen as to any MCP server, with its user's
 token. Its tools are the API's operations, each call going through the API
 itself: the token and RBAC, the rules and the contract apply, so the agent
 does what its user may, no more. It reads resources and data sources and
@@ -64,3 +64,12 @@ provider's schema and the rules — its attributes, who sets them, their
 constraints, a minimal body — prompts to check a resource's drift or plan a
 new one, and whatever the configuration adds: your conventions, your
 procedures. See [MCP](docs/mcp.md).
+
+## Named after Mergen
+
+In Turkic mythology, Mergen is a god of abundance and wisdom, a son of
+Kayra and a brother of Ülgen, shown as a young rider with a bow. His name
+means archer, or marksman, and wise in Khalkha Mongolian. Mergen does the
+same for your platform: it takes aim at any OpenTofu provider and brings back its
+abundance, every resource type an API and MCP tools, with no code per
+resource.

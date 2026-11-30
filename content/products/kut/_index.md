@@ -2,7 +2,7 @@
 title: Kut
 layout: product
 product: kut
-description: Kut gives your own platform services the same URL layout, authentication, contract enforcement, errors and observability as Kayra and tofu-api — so every API on the platform behaves the same way.
+description: Kut gives your own platform services the same URL layout, authentication, contract enforcement, errors and observability as Kayra and Mergen — so every API on the platform behaves the same way.
 headline: The Go foundation of every InfraPI service.
 start: getting-started
 
@@ -19,7 +19,7 @@ features:
   - title: Errors that help
     text: RFC 9457 problems with a stable code, a cause, a remediation hint and an explicit retryable flag.
   - title: Batteries for infra
-    text: Vault (AppRole, KV v2, PKI), OTLP tracing, systemd socket activation, and the OpenTofu engine behind tofu-api.
+    text: Vault (AppRole, KV v2, PKI), OTLP tracing, systemd socket activation, and the OpenTofu engine behind Mergen.
 
 facts:
   - k: Requires
@@ -36,7 +36,7 @@ cascade:
 
 ## Named after kut
 
-In Turkic belief, kut (Old Turkic 𐰴𐰆𐱃, "blessing", "fortune") is the force
+In Turkic belief, kut (Old Turkic *qut*, "blessing", "fortune") is the force
 that gives a body its life and ties it to the heavens; the khagans held it as
 the sign of their mandate to rule. Kut is that force for your services: each
 one gets its life from it, its settings, endpoints, contract and errors, and,

@@ -19,10 +19,10 @@
       </div>
     </div>
 
-    <div class="terminal" role="img" aria-label="Example: creating an EC2 instance through tofu-api with one HTTP call">
-      <div class="terminal-bar"><span></span><span></span><span></span><p>tofu-api · aws</p></div>
+    <div class="terminal" role="img" aria-label="Example: creating an EC2 instance through Mergen with one HTTP call">
+      <div class="terminal-bar"><span></span><span></span><span></span><p>Mergen · aws</p></div>
 <pre><code><span class="t-mute"># one YAML file per provider, no code per resource</span>
-<span class="t-prompt">$</span> tofu-api serve -config aws.yaml
+<span class="t-prompt">$</span> mergen serve -config aws.yaml
 
 <span class="t-prompt">$</span> curl -X POST \
     localhost:8080/aws/v1/namespaces/<span class="t-accent">acme</span>/instance \
@@ -74,7 +74,7 @@
   <div class="wrap">
     <p class="eyebrow">How it fits together</p>
     <h2 class="section-title">Composable layers, adopted one at a time</h2>
-    <div class="arch" role="img" aria-label="Architecture: callers, AI agents among them over MCP through Ülgen, reach InfraPI APIs with a bearer token; APIs ask Kayra for authorization; tofu-api drives existing products through their OpenTofu providers; Kut is the foundation of every service.">
+    <div class="arch" role="img" aria-label="Architecture: callers, AI agents among them over MCP through Ülgen, reach InfraPI APIs with a bearer token; APIs ask Kayra for authorization; Mergen drives existing products through their OpenTofu providers; Kut is the foundation of every service.">
       <div class="arch-row">
         <div class="arch-label">Callers</div>
         <div class="arch-boxes">
@@ -89,7 +89,7 @@
       <div class="arch-row">
         <div class="arch-label">APIs</div>
         <div class="arch-boxes arch-boxes--apis">
-          <a class="arch-box arch-box--product" href="{{ "products/tofu-api/" | relURL }}"><strong>tofu-api</strong><small>any OpenTofu provider as REST and MCP</small></a>
+          <a class="arch-box arch-box--product" href="{{ "products/mergen/" | relURL }}"><strong>Mergen</strong><small>any OpenTofu provider as REST and MCP</small></a>
           <a class="arch-box arch-box--product" href="{{ "products/cli/docs/develop/develop-an-api/" | relURL }}"><strong>Your services</strong><small>built on Kut · create yours</small></a>
           <span class="arch-side" aria-hidden="true">may this caller do this?</span>
           <a class="arch-box arch-box--product arch-box--kayra" href="{{ "products/kayra/" | relURL }}"><strong>Kayra</strong><small>identity · namespaces · RBAC · API catalog</small></a>
