@@ -1,8 +1,8 @@
 # One entry per product. Drives the landing page, the navigation, the hub
 # pages and the docs pages' "edit on GitHub" links.
-order: [kayra, tofu-api, ulgen, lib]
+order: [kayra, tofu-api, ulgen, kut]
 # the Docs menus: the products', then docs that are not a product's
-docs: [kayra, cli, terraform-provider-kayra, tofu-api, ulgen, lib]
+docs: [kayra, cli, terraform-provider-kayra, tofu-api, ulgen, kut]
 
 items:
   kayra:
@@ -35,9 +35,9 @@ items:
     tagline: One MCP endpoint for AI agents, in front of every API of the platform.
     summary: The APIs found in Kayra's catalog, their tools behind one endpoint after one login, every call made as the caller and checked by its API.
 
-  lib:
-    name: lib
-    repo: infrapi/lib
+  kut:
+    name: Kut
+    repo: infrapi/kut
     branch: main
     version: v0.11   # fallback only: the portal shows the latest GitHub release
     status: preview

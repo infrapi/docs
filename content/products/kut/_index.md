@@ -1,8 +1,8 @@
 ---
-title: lib
+title: Kut
 layout: product
-product: lib
-description: lib gives your own platform services the same URL layout, authentication, contract enforcement, errors and observability as Kayra and tofu-api — so every API on the platform behaves the same way.
+product: kut
+description: Kut gives your own platform services the same URL layout, authentication, contract enforcement, errors and observability as Kayra and tofu-api — so every API on the platform behaves the same way.
 headline: The Go foundation of every InfraPI service.
 start: getting-started
 
@@ -25,11 +25,19 @@ facts:
   - k: Requires
     v: Go 1.27.4 or later
   - k: Install
-    v: "`go get github.com/infrapi/lib@v0.21.0`"
+    v: "`go get github.com/infrapi/kut@v0.1.0`"
 
 cascade:
   - target:
-      path: "{/products/lib/docs,/products/lib/docs/**}"
+      path: "{/products/kut/docs,/products/kut/docs/**}"
     layout: docs
-    product: lib
+    product: kut
 ---
+
+## Named after kut
+
+In Turkic belief, kut (Old Turkic 𐰴𐰆𐱃, "blessing", "fortune") is the force
+that gives a body its life and ties it to the heavens; the khagans held it as
+the sign of their mandate to rule. Kut is that force for your services: each
+one gets its life from it, its settings, endpoints, contract and errors, and,
+through its auth, the mandate Kayra gives each call.

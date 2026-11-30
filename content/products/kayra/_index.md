@@ -27,7 +27,7 @@ facts:
   - k: Binaries
     v: "`kayra` (server, reconciler); end users run `infrapi-cli`"
   - k: Built on
-    v: "[lib](../lib/)"
+    v: "[Kut](../kut/)"
 
 cascade:
   - target:

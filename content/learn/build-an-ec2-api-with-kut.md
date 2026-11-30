@@ -1,7 +1,7 @@
 ---
 title: Build an EC2 instance API
 description: From nothing to a namespace's user creating EC2 instances through your own API - a Go project from its contract with infrapi-cli, the AWS SDK for Go v2 behind it, Kayra authorizing every call. Runs against a local AWS emulator and a local InfraPI, no AWS account needed.
-products: [lib, kayra]
+products: [kut, kayra]
 level: Intermediate
 duration: 45 min
 weight: 20
@@ -10,7 +10,7 @@ weight: 20
 [tofu-api](generate-an-api-contract.md) gets you an API from a Terraform
 provider without code. When you need your own logic, write the service
 yourself: `infrapi-cli app` gives it a contract, its Go code and its CI,
-[infrapi/lib](../products/lib/docs/_index.md) the same URL layout, errors,
+[infrapi/kut](../products/kut/docs/_index.md) the same URL layout, errors,
 health checks and metrics as every other InfraPI API, and you call AWS
 with the [AWS SDK for Go v2](https://github.com/aws/aws-sdk-go-v2).
 
@@ -40,7 +40,7 @@ go get github.com/aws/aws-sdk-go-v2/config \
   github.com/aws/smithy-go
 ```
 
-`app init` writes a Go module on infrapi/lib: its contract,
+`app init` writes a Go module on infrapi/kut: its contract,
 `api/compute-v1.yaml`, the server, `cmd/compute/main.go`, its settings,
 `internal/config`, and its dev stack's settings, `dev.yaml`. Without
 `--no-prompt` it asks for the module, the API group, the CI and what a
@@ -184,7 +184,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	"github.com/aws/aws-sdk-go-v2/service/ssm"
 	"github.com/aws/smithy-go"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 )
 
 // namespaceTag tags each instance with the namespace that owns it.
@@ -229,7 +229,7 @@ func awsError(origin string, err error) error {
 }
 ```
 
-Errors are [`infraerrors`](../products/lib/docs/packages/errors.md) values:
+Errors are [`infraerrors`](../products/kut/docs/packages/errors.md) values:
 the generated code answers them as RFC 9457 problem documents. `awsError`
 decides whose fault an AWS error is: refused credentials are a 502
 `upstream_auth` for your operators, throttling a retryable 502. Callers
@@ -248,7 +248,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ec2"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	"github.com/aws/aws-sdk-go-v2/service/ssm"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 
 	"example.com/compute/api"
 )
@@ -412,7 +412,7 @@ infrapi-cli app run
 ```
 
 `infrapi-cli app run` reads the settings `dev init` rendered from `dev.yaml`,
-`.infrapi-dev/app.env`: infrapi/lib's, and `COMPUTE_AUTH_URL`, Kayra
+`.infrapi-dev/app.env`: infrapi/kut's, and `COMPUTE_AUTH_URL`, Kayra
 through the gateway.
 
 ## 7. Register it, create a namespace
@@ -624,8 +624,8 @@ The calls above work unchanged.
   rpm packages and the image; the CI, `app init --ci github` or `gitlab`,
   releases on a tag. See [Ship it](../products/cli/docs/develop/develop-an-api.md#11-ship-it).
 - Give each namespace its own AWS account or role from Vault:
-  [vault](../products/lib/docs/packages/vault.md).
+  [vault](../products/kut/docs/packages/vault.md).
 - Call this API from another service:
-  [client](../products/lib/docs/packages/client.md).
+  [client](../products/kut/docs/packages/client.md).
 - Provision something per namespace when it subscribes: Kayra's
   [subscriptions](../products/kayra/docs/architecture/subscriptions.md).

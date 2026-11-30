@@ -7,7 +7,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   description = "Build your internal developer platform as APIs: tenancy, RBAC and any infrastructure product behind one consistent, contract-first REST surface."
   github = "https://github.com/infrapi"
   # Where each project's own MkDocs site lived. Links into it, e.g. from Kayra
-  # to https://infrapi.github.io/lib/packages/server/, are rewritten to the
+  # to https://infrapi.github.io/kut/packages/server/, are rewritten to the
   # portal's copy by layouts/_markup/render-link.html.
   legacyHost = "infrapi.github.io"
 
@@ -64,12 +64,12 @@ disableKinds = ["taxonomy", "term", "rss"]
     target = "content/products/tofu-api/docs/_index.md"
 
   [[module.mounts]]
-    source = "_repos/lib/docs"
-    target = "content/products/lib/docs"
+    source = "_repos/kut/docs"
+    target = "content/products/kut/docs"
     files = ["! index.md", "! assets/**"]
   [[module.mounts]]
-    source = "_repos/lib/docs/index.md"
-    target = "content/products/lib/docs/_index.md"
+    source = "_repos/kut/docs/index.md"
+    target = "content/products/kut/docs/_index.md"
 
   [[module.mounts]]
     source = "_repos/ulgen/docs"

@@ -36,7 +36,7 @@ facts:
   - k: Known limits
     v: "[Limits](docs/limits/)"
   - k: Built on
-    v: "[lib](../lib/)"
+    v: "[Kut](../kut/)"
 
 cascade:
   - target:
