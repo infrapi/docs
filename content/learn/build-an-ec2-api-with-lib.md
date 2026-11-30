@@ -88,7 +88,7 @@ It adds `instances` to the contract, five operations under
         required: [name, size]
         properties:
           name: …          # as app add wrote them
-          created_at: …
+          metadata: …
           size:
             type: string
             enum: [small, medium, large]
@@ -355,7 +355,9 @@ func view(i types.Instance) api.Instance {
 	out := api.Instance{
 		ID:        aws.ToString(i.InstanceId),
 		PrivateIP: aws.ToString(i.PrivateIpAddress),
-		CreatedAt: aws.ToTime(i.LaunchTime),
+		// EC2 says when it was launched, not when it last changed:
+		// updated_at is left out.
+		Metadata: api.ObjectMetadata{CreatedAt: aws.ToTime(i.LaunchTime)},
 	}
 	if i.Placement != nil {
 		out.Zone = aws.ToString(i.Placement.AvailabilityZone)
@@ -552,7 +554,7 @@ As `jdoe`, a user of `acme`, through the gateway:
 ```bash
 infrapi-cli create instances -n acme -d '{"name": "web-1", "size": "small"}' --context dev-jdoe
 infrapi-cli get instances -n acme web-1 -o json --context dev-jdoe
-# {"name": "web-1", "created_at": "…", "size": "small", "id": "i-e91f1fd9eca53182d", "state": "running", "private_ip": "10.141.238.21", "zone": "eu-west-1a"}
+# {"name": "web-1", "metadata": {"created_at": "…"}, "size": "small", "id": "i-e91f1fd9eca53182d", "state": "running", "private_ip": "10.141.238.21", "zone": "eu-west-1a"}
 infrapi-cli get instances -n acme --context dev-jdoe
 infrapi-cli delete instances -n acme web-1 --context dev-jdoe
 ```
