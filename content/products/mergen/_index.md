@@ -42,7 +42,7 @@ cascade:
   - target:
       path: "{/products/mergen/docs,/products/mergen/docs/**}"
     layout: docs
-    product: Mergen
+    product: mergen
 ---
 
 ## For AI agents
