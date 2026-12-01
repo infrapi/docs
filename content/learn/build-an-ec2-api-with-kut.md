@@ -1051,7 +1051,7 @@ The calls above work unchanged.
 
 - Ship it: `make snapshot` builds what a release would, archives, deb and
   rpm packages and the image; the CI, `app init --ci github` or `gitlab`,
-  releases on a tag. See [Ship it](../products/cli/docs/develop/develop-an-api.md#11-ship-it).
+  releases on a tag. See [Ship it](../products/cli/docs/develop/develop-an-api.md#12-ship-it).
 - Give each namespace its own AWS account or role from Vault:
   [vault](../products/kut/docs/packages/vault.md).
 - Call this API from another service:
