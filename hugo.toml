@@ -1,4 +1,4 @@
-baseURL = "https://infrapi.github.io/"
+baseURL = "https://infrapi.io/"
 title = "InfraPI"
 locale = "en"
 disableKinds = ["taxonomy", "term", "rss"]
@@ -6,6 +6,10 @@ disableKinds = ["taxonomy", "term", "rss"]
 [params]
   description = "Build your internal developer platform as APIs: tenancy, RBAC and any infrastructure product behind one consistent, contract-first REST surface."
   github = "https://github.com/infrapi"
+  # The portal's host: a project's docs link another's pages as
+  # https://infrapi.io/products/<slug>/docs/<page>/, which work on github.com
+  # too; layouts/_markup/render-link.html resolves and checks them.
+  host = "infrapi.io"
   # Where each project's own MkDocs site lived. Links into it, e.g. from Kayra
   # to https://infrapi.github.io/kut/packages/server/, are rewritten to the
   # portal's copy by layouts/_markup/render-link.html.

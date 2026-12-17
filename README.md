@@ -36,7 +36,8 @@ infrapi/kut      ──┘          (+ nightly, + every push here)  │    ├�
 - [`hugo.toml`](hugo.toml) mounts `_repos/<slug>/docs` at `content/products/<slug>/docs`,
   and its `index.md` as `_index.md` (Hugo needs that name, GitHub needs `index.md`).
 - [`layouts/_markup/render-link.html`](layouts/_markup/render-link.html) resolves the
-  docs' GitHub-style links — relative `.md` paths and the old
+  docs' GitHub-style links — relative `.md` paths, the portal's own URLs
+  (`https://infrapi.io/products/<slug>/docs/...`, which work on github.com too) and the old
   `https://infrapi.github.io/<slug>/...` sites — to portal pages under `/products/<slug>/docs/`, and **fails the
   build on an unknown page or anchor**.
 - [`layouts/_partials/docs-tree.html`](layouts/_partials/docs-tree.html) builds each

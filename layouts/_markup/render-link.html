@@ -1,7 +1,8 @@
 {{- /*
   Links in project docs are written for github.com: relative .md paths
-  (../architecture/rbac-and-auth.md#section) and, between projects, URLs of
-  the old per-project sites (https://infrapi.github.io/kut/packages/server/).
+  (../architecture/rbac-and-auth.md#section) and, between projects, the
+  portal's URLs (https://infrapi.io/products/kut/docs/packages/server/), or
+  those of the old per-project sites (https://infrapi.github.io/kut/packages/server/).
   Both are resolved to the portal's pages here, and checked: an unknown page
   or anchor is a warning, which CI turns into an error (--panicOnWarning).
 */ -}}
@@ -24,6 +25,14 @@
       {{- warnf "%s: link to %s: no page %s in the portal" $.Page.File.Path $dest $path -}}
     {{- end -}}
   {{- else -}}{{ $external = true }}{{- end -}}
+
+{{- else if and (eq $u.Host site.Params.host) (in (slice "http" "https") $u.Scheme) -}}
+  {{- /* https://infrapi.io/<page>/: a page of this portal, checked as a relative link is */ -}}
+  {{- $path := strings.TrimSuffix "/" $u.Path -}}
+  {{- if eq $path "" -}}{{ $path = "/" }}{{- end -}}
+  {{- with site.GetPage $path -}}{{ $target = . }}{{- else -}}
+    {{- warnf "%s: link to %s: no page %s in the portal" $.Page.File.Path $dest $path -}}
+  {{- end -}}
 
 {{- else if or $u.Scheme $u.Host -}}
   {{- $external = true -}}

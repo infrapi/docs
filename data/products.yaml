@@ -45,14 +45,12 @@ items:
     tagline: The Go foundation of every InfraPI service.
     summary: URL layout, auth, contract enforcement, RFC 9457 errors, MCP for AI agents, metrics, tracing and Vault, shared by every service.
 
-  # infrapi-cli: docs only for now (in `docs`, not in `order`), no hub
-  # page; release: false until infrapi/cli has a first GitHub release
+  # infrapi-cli: docs only for now (in `docs`, not in `order`), no hub page
   cli:
     name: cli
     repo: infrapi/cli
     branch: main
-    version: main
-    release: false
+    version: v0.15   # fallback only: the portal shows the latest GitHub release
     hub: false
     status: preview
     icon: terminal
